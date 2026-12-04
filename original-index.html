@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name – Web Developer</title>
+<meta name="description" content="Portfolio of Your Name, a full-stack web developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f6;--ink:#101828;--muted:#4a5568;--line:#c9d3de;--accent:#2440e8;--surface:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1420;--ink:#e8edf5;--muted:#9aa7ba;--line:#26324a;--accent:#7f95ff;--surface:#151d2e}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "IBM Plex Sans",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.5rem}
+nav{display:flex;justify-content:space-between;padding:1.5rem 0;font-weight:500}
+nav a{text-decoration:none;margin-left:1.5rem}
+nav a:hover{color:var(--accent)}
+nav .brand{margin:0}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(3.2rem,11vw,8rem);font-weight:800;letter-spacing:-.03em;padding:5rem 0 1.5rem}
+.lede{max-width:34rem;font-size:1.25rem;color:var(--muted);margin:0 0 2rem}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:.8rem 1.4rem;border-radius:.4rem;text-decoration:none;font-weight:500}
+@media (prefers-color-scheme:dark){.btn{color:#0e1420}}
+.btn:hover{filter:brightness(1.1)}
+section{padding:5rem 0 1rem}
+h2{font-size:2rem;font-weight:800;margin-bottom:1.5rem}
+.about p{max-width:38rem;margin:0 0 1rem}
+.skills{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;list-style:none;margin:1.5rem 0 0}
+.skills li{border:1px solid var(--line);border-radius:2rem;padding:.2rem .9rem;font-size:.95rem}
+.proj{border-top:1px solid var(--line)}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.proj button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.4rem 0}
+.proj button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.proj h3{font-size:1.6rem;font-weight:500}
+.proj .tech{color:var(--muted);font-size:.95rem;text-align:right}
+.proj .body{display:none;padding:0 0 1.6rem;max-width:38rem}
+.proj.open .body{display:block}
+.proj.open h3{color:var(--accent)}
+.body p{margin:0 0 1rem}
+.body a{margin-right:1.25rem;font-weight:500}
+.msg{color:var(--muted)}
+footer{padding:5rem 0 3rem}
+footer p{font-size:1.4rem;font-family:"Bricolage Grotesque",sans-serif;font-weight:500;margin:0 0 1rem}
+.hello{animation:in .7s ease-out both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.hello{animation:none}html{scroll-behavior:auto}}
+@media (max-width:560px){.proj button{flex-direction:column;gap:.2rem}.proj .tech{text-align:left}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Main">
+    <a class="brand" href="#top">Nandini Bhoyar</a>
+    <span><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></span>
+  </nav>
+
+  <header id="top" class="hello">
+    <h1>Your Name</h1>
+    <p class="lede">I build fast, readable web apps from the database to the interface. Currently open to internships and junior developer roles.</p>
+    <a class="btn" href="#projects">See my projects</a>
+  </header>
+
+  <section id="about" class="about">
+    <h2>About</h2>
+    <p>Write two or three sentences here: where you study or work, what you enjoy building, and what you want to do next.</p>
+    <p>Add one detail that makes you memorable, such as a hackathon you won or a tool you use daily.</p>
+    <ul class="skills">
+      <li>HTML &amp; CSS</li><li>JavaScript</li><li>React</li><li>Node.js</li><li>MySQL</li><li>Git</li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div id="list" aria-live="polite"><p class="msg">Loading projects…</p></div>
+  </section>
+
+  <footer id="contact">
+    <h2>Contact</h2>
+    <p>Have a role or project in mind?</p>
+    <a class="btn" href="nandinibhoyar646@gamil.com">Email me</a>
+    <p style="font-size:1rem;margin-top:1.5rem">
+      <a href="https://leetcode.com/u/nandinicode/">GitHub</a> &nbsp;
+      <a href="www.linkedin.com/in/nandini-bhoyar-5a6bb5337Vanity URL name">LinkedIn</a>
+    </p>
+  </footer>
+</div>
+
+<script>
+const list = document.getElementById('list');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+fetch('/api/projects')
+  .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+  .then(projects => {
+    if (!projects.length) { list.innerHTML = '<p class="msg">No projects yet. Add rows to the projects table to see them here.</p>'; return; }
+    list.innerHTML = projects.map(p => `
+      <article class="proj">
+        <button aria-expanded="false" aria-controls="p${p.id}">
+          <h3>${esc(p.title)}</h3><span class="tech">${esc(p.tech_stack)}</span>
+        </button>
+        <div class="body" id="p${p.id}">
+          <p>${esc(p.description)}</p>
+          ${p.live_url ? `<a href="${esc(p.live_url)}" target="_blank" rel="noopener">Live site</a>` : ''}
+          ${p.github_url ? `<a href="${esc(p.github_url)}" target="_blank" rel="noopener">Source code</a>` : ''}
+        </div>
+      </article>`).join('');
+    list.querySelectorAll('.proj button').forEach(b => b.addEventListener('click', () => {
+      const card = b.parentElement, open = card.classList.toggle('open');
+      b.setAttribute('aria-expanded', open);
+    }));
+    list.querySelector('.proj button').click();
+  })
+  .catch(() => { list.innerHTML = '<p class="msg">Projects could not be loaded. Check that the database is connected and reload.</p>'; });
+</script>
+</body>
+</html>
